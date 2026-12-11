@@ -1,0 +1,13 @@
+schema_version: 2
+operation: prepare_corpus
+input:
+  path: ../examples/sequence-training.csv
+  sequence_column: normalized_sequence
+  split_key_column: silva_sequence_id
+output:
+  root: ../runs/prepare_corpus
+preparation:
+  min_length: 4
+  reject_ambiguous: false
+  deduplicate: true
+  validation_ratio: 0.1

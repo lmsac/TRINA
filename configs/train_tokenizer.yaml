@@ -1,0 +1,10 @@
+schema_version: 2
+operation: train_tokenizer
+input:
+  path: ../artifacts/prepared/train.txt
+output:
+  root: ../runs/train_tokenizer
+tokenizer:
+  vocab_size: 4096
+  min_frequency: 2
+  model_max_length: 512

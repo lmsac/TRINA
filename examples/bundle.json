@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "asset_root": "../assets",
+  "router_registry": "router/model-registry.json",
+  "genus_registry": "genus/model-registry.json",
+  "lineage_registry": "taxonomy/legacy-hierarchy-registry.json"
+}

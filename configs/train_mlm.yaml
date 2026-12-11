@@ -1,0 +1,27 @@
+schema_version: 2
+operation: train_mlm
+input:
+  train: ../artifacts/prepared/train.txt
+  validation: ../artifacts/prepared/val.txt
+output:
+  root: ../runs/train_mlm
+resources:
+  tokenizer_bundle: ../artifacts/tokenizer
+  model_definition: ../src/trina/vendor/mosaicbert/config.json
+  model_runtime: ../src/trina/vendor/mosaicbert
+training:
+  sequence_length: 512
+  mlm_probability: 0.15
+  max_steps: 1000
+  learning_rate: 0.0005
+  weight_decay: 0.00001
+  warmup_steps: 100
+  per_device_train_batch_size: 8
+  per_device_eval_batch_size: 8
+  gradient_accumulation_steps: 4
+  evaluation_steps: 100
+  dataloader_workers: 0
+  seed: 42
+  gradient_checkpointing: true
+  device: auto
+  precision: fp32

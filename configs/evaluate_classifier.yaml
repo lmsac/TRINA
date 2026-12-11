@@ -1,0 +1,21 @@
+schema_version: 2
+operation: evaluate_classifier
+input:
+  path: ../examples/sequence-training.csv
+  sequence_column: normalized_sequence
+  label_column: phylum
+  min_length: 4
+  reject_ambiguous: false
+output:
+  root: ../runs/evaluate_classifier
+resources:
+  checkpoint: ../runs/train_classifiers/classifiers/phylum/bacteria-phylum
+  tokenizer_bundle: ../artifacts/tokenizer
+  model_runtime: ../src/trina/vendor/mosaicbert
+evaluation:
+  sequence_length: 512
+  per_device_batch_size: 8
+  eval_accumulation_steps: 100
+  dataloader_workers: 0
+  device: auto
+  precision: fp32

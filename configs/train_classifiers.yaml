@@ -1,0 +1,38 @@
+schema_version: 2
+operation: train_classifiers
+input:
+  tasks:
+    - task_name: bacteria-phylum
+      taxonomy_level: phylum
+      path: ../examples/sequence-training.csv
+      sequence_column: normalized_sequence
+      label_column: phylum
+      min_length: 4
+      reject_ambiguous: false
+      deduplicate: true
+      validation_ratio: 0.25
+output:
+  root: ../runs/train_classifiers
+resources:
+  base_checkpoint: ../artifacts/model
+  tokenizer_bundle: ../artifacts/tokenizer
+  model_runtime: ../src/trina/vendor/mosaicbert
+training:
+  sequence_length: 512
+  requested_max_steps: 1000
+  learning_rate: 0.00002
+  weight_decay: 0.00001
+  warmup_steps: 100
+  per_device_train_batch_size: 8
+  per_device_eval_batch_size: 8
+  eval_accumulation_steps: 100
+  gradient_accumulation_steps: 4
+  evaluation_steps: 100
+  dataloader_workers: 0
+  seed: 42
+  gradient_checkpointing: true
+  early_stopping_patience: 2
+  early_stopping_minimum_improvement: 0.001
+  training_loss_threshold: 0.1
+  device: auto
+  precision: fp32

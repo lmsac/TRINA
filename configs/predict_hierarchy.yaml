@@ -1,0 +1,22 @@
+schema_version: 2
+operation: predict_hierarchy
+input:
+  path: ../examples/sequence-training.csv
+  sequence_column: normalized_sequence
+  min_length: 4
+  reject_ambiguous: false
+output:
+  root: ../runs/predict_hierarchy
+resources:
+  router_checkpoint: ../artifacts/hierarchy/router
+  model_root: ../artifacts/hierarchy/classifiers
+  taxonomy_tree: ../data/taxonomy_tree_validated.csv
+  tokenizer_bundle: ../artifacts/tokenizer
+  model_runtime: ../src/trina/vendor/mosaicbert
+prediction:
+  mode: standard
+  confidence_threshold: 0.8
+  per_device_batch_size: 8
+  dataloader_workers: 0
+  device: auto
+  precision: fp32
